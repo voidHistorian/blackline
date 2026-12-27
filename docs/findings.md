@@ -31,7 +31,7 @@ A separate five-run comparison on Xperia Home found that reducing animation scal
 ## Firmware observations
 
 - On this converted handset a J9110 EU installation booted but Wi-Fi failed to start and the cellular baseband was blank after a restart. Returning to UK J8110 brought back Wi-Fi and the baseband. No cause was isolated. This is a single compatibility report, not a conversion guide.
-- A former Android 10 setup passed Jio voice, SMS and LTE tests. Those results do not establish carrier support on the restored Android 11 system.
+- [Jio VoLTE on Android 11](jio-volte.md) worked on this handset with the global OEM customization and a saved carrier setting. A call connected, IMS returned after a restart and plain SMS worked both ways.
 - Firmware changes did not resolve the reported fingerprint failure or change Sony's bootloader eligibility result. The display switch needs neither a firmware change nor an unlocked bootloader.
 
 ## How to contribute measurements

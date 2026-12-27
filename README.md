@@ -6,6 +6,10 @@ A small Android app and a public lab notebook for the original Sony Xperia 1. Th
 
 > **Experimental · One handset tested.** The original 4K display 1.1 tile was tested on a SoftBank 802SO running Sony's UK J8110 Android 11 build `55.2.A.4.332`. AV Xperia 1.2.0 adds a status screen and shares the tile's device checks. The public build has host tests and APK verification. A full handset retest of 1.2.0 is pending.
 
+## Jio on Android 11
+
+[Read the Jio VoLTE field report](docs/jio-volte.md) for the configurations we tried, how we verified calls and SMS, and what remains untested. The app does not change carrier settings.
+
 ## What the tile does
 
 | Profile | Android rendering size | Density | Use it for |
