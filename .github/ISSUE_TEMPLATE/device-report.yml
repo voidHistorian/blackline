@@ -1,0 +1,32 @@
+name: Device report
+description: Share a compatibility result or reproducible display issue
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please omit serial numbers, IMEIs, screenshots and raw logs. Read-only results are welcome. Do not flash or override your device to fill in this form.
+  - type: input
+    id: model
+    attributes:
+      label: Original model and current model
+      placeholder: 802SO running J8110
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Android version, firmware build and AV Xperia version if installed
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Steps, expected behavior and actual result
+      description: Include starting profile, resolution, density, navigation style and whether you used physical or simulated input.
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: Recovery or limitations
+      description: Did the original settings return? What remains untested?
