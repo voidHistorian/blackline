@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Blackline · Line study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--foreground,#151515)}
+main{max-width:720px;margin:auto;--rule:color-mix(in srgb,currentColor 18%,transparent)}
+header,.fields,.pair,.readout{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:8px 0 14px}strong{font-size:19px;letter-spacing:-.6px}
+small,output,.num{font:12px/1.3 ui-monospace,monospace;letter-spacing:.04em}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--rule);min-height:44px;padding:7px 13px;background:none;border-radius:9px}
+button[aria-pressed=true]{background:var(--foreground,#161616);color:var(--background,white)}
+button:focus-visible,input:focus-visible{outline:3px solid #8a79ef;outline-offset:2px}
+.fields{margin:10px 0 14px;gap:5px}
+.fields button{flex:1;padding-inline:4px;font-size:14px}
+#field{--at:50%;--gap:14px;--tone:#000;position:relative;border-radius:12px;background:var(--tone);height:212px;isolation:isolate;overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none}
+#field.reading{background:#f6f6f2;color:#161616}
+#band,#sample{display:none;position:absolute;inset-block:0;left:var(--at);transform:translateX(-50%);background:var(--tone);width:var(--gap);pointer-events:none}
+#sample{background:#00f864;width:2px}
+.reading #band,.sim #sample{display:block}
+article{position:absolute;display:none;top:50%;transform:translateY(-50%);padding:0 12px;overflow-wrap:anywhere;line-height:1.35}
+.reading article{display:block}
+article h1{margin:5px 0;font-size:clamp(16px,3vw,23px);letter-spacing:-.045em}
+article p{margin:0;font-size:14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+input[type=range]{width:100%;margin:0;accent-color:var(--foreground,#181818);height:35px;cursor:pointer}
+.readout button{min-width:44px}
+label{display:flex;gap:7px;align-items:center;min-height:42px;cursor:pointer;font-size:14px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--foreground,#181818)}
+#note{min-height:40px;margin:0;opacity:.82;font-size:14px}
+#field:fullscreen{height:100%;border-radius:0}
+#field:fullscreen article{font-size:20px}
+@media(max-width:470px){.controls{gap:14px}.readout{justify-content:start}.readout button{padding:5px 8px}.pair{font-size:14px}header small{font-size:10px}strong{font-size:17px}.fields button{font-size:13px}article p{font-size:13px}#full{padding:6px 8px;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>BLΛCKLINE</strong><small>DISPLAY STUDY / 01</small><button id="full">Full screen</button></header>
+<div id="field" aria-label="Test area. Tap to position the line. Tap again in full screen to exit.">
+<article><span class="num">READING / 01</span><h1>A clear column</h1><p>Text stays on the wider side. Move the line to see the layout adjust.</p></article>
+<div id="band"></div><div id="sample"></div>
+</div>
+<div class="fields" aria-label="Test views">
+<button aria-pressed="true">Black</button><button aria-pressed="false">Grey</button><button aria-pressed="false">White</button><button aria-pressed="false">Reading</button>
+</div>
+<p id="note" aria-live="polite"></p>
+<div class="controls">
+<div><div class="pair"><span>Position</span><output id="pct"></output></div><input id="pos" aria-label="Line position" type="range" min="0" max="1000" value="500" step="1"></div>
+<div><div class="pair"><span>Gap</span><output id="width"></output></div><input id="gap" aria-label="Gap in CSS pixels" type="range" min="3" max="48" value="14"></div>
+</div>
+<div class="readout"><div class="pair"><button id="less" aria-label="Move left">←</button><button id="more" aria-label="Move right">→</button></div>
+<label><input type="checkbox" id="sim"> Simulate line</label><button id="reset">Reset</button></div>
+<small style="display:block;margin:12px 0;opacity:.78">Tap anywhere in full screen to exit.</small>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const field=get('field'),pos=get('pos'),gap=get('gap'),sim=get('sim'),buttons=[...document.querySelectorAll('.fields button')];
+let mode=0,tone='#000';
+const tips=[
+ 'On the affected screen, turn simulation off. If the line stays lit on black, a black overlay is unlikely to hide it.',
+ 'Compare the line on grey. Tap the test area at the line, then select Reading.',
+ 'Compare the line on white. Tap the test area at the line, then select Reading.',
+ 'The strip uses the last test colour. Text moves to the wider side. This only changes this sample.'];
+function draw(){
+ const at=+pos.value/10, width=+gap.value;
+ field.classList.toggle('reading',mode===3);
+ field.classList.toggle('sim',sim.checked);
+ field.style.setProperty('--tone',tone);
+ field.style.setProperty('--at',at+'%');
+ field.style.setProperty('--gap',width+'px');
+ const article=field.querySelector('article');
+ article.style.left=at<50?'calc('+at+'% + '+width/2+'px)':'0';
+ article.style.right=at>=50?'calc('+(100-at)+'% + '+width/2+'px)':'0';
+ get('pct').textContent=at.toFixed(1)+'%';
+ get('width').textContent=width+' px';
+ get('note').textContent=sim.checked?'Simulation is on. The green line is drawn above the sample. Turn it off for a real panel test.':tips[mode];
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===mode)));
+}
+function choose(i){mode=i;if(i<3)tone=['#000','#858585','#fff'][i];draw()}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+pos.oninput=gap.oninput=sim.onchange=draw;
+get('less').onclick=()=>{pos.stepDown();draw()};
+get('more').onclick=()=>{pos.stepUp();draw()};
+get('reset').onclick=()=>{sim.checked=false;pos.value=500;gap.value=14;choose(0)};
+field.onclick=e=>{
+ if(document.fullscreenElement){document.exitFullscreen();return}
+ const rect=field.getBoundingClientRect();
+ pos.value=Math.round(1000*(e.clientX-rect.left)/rect.width);
+ choose(3);
+};
+get('full').onclick=async()=>{
+ try { await field.requestFullscreen(); }
+ catch {get('note').textContent='Full screen is unavailable here. Open the HTML file in your phone browser.'}
+};
+get('full').title='Tap the full-screen field to exit';
+if (innerWidth>=600) {sim.checked=true;pos.value=380;mode=3}
+draw();
+</script>
+</body>
+</html>

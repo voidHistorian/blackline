@@ -1,5 +1,15 @@
 # Samsung Galaxy S23 family
 
+## Vertical line experiment
+
+The [standalone display study](../../design/line-lab/index.html) works offline in a browser. Save the HTML file and open it on the affected screen. It makes no network requests, reads no device data and needs no app permissions.
+
+1. Turn **Simulate line** off. Compare Black, Grey and White. Tap the full-screen field to exit. A line still lit on solid black is unlikely to respond to a black overlay.
+2. Tap the affected column in the test area. Adjust Position and Gap in Reading to check whether moving text away from the line improves readability. There is no system overlay. Only this sample moves.
+3. Compare with a screenshot viewed on a second screen. A missing line in the screenshot is consistent with a display-path issue but does not locate the fault. For a persistent line, follow [Samsung display support](https://www.samsung.com/us/support/troubleshoot/TSG10001447/).
+
+This is a usability experiment. It cannot repair damaged display hardware. No physical panel result has been recorded.
+
 **Status** — Installation blocked. An S23 Ultra owner reported that Google Play Protect blocked the browser-downloaded universal 1.8.0-dev APK at installation. The retired Preview 1.6.1 had installed with an older-version warning. No universal runtime checks are confirmed on this phone. Exact model code and firmware are pending.
 
 [Google’s developer guidance](https://developers.google.com/android/play-protect/warning-dev-guidance) lists Accessibility among the sensitive declarations covered by this warning. Blackline declares an Accessibility service for the Xperia camera button. The declaration remains in the universal manifest even where the service is disabled. The exact trigger is unconfirmed. Leave Play Protect enabled and pause installation testing until the permission design and distribution path have been reviewed.
