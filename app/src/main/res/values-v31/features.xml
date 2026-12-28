@@ -1,0 +1,4 @@
+<resources>
+    <!-- Neither service supports newer Android versions. Keep them out of system pickers. -->
+    <bool name="xperia_services">false</bool>
+</resources>

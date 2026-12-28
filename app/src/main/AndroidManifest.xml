@@ -1,24 +1,73 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.xperia.displayswitch" android:versionCode="3" android:versionName="1.2.0">
-    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30"/>
-    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
-    <application android:label="AV Xperia" android:icon="@drawable/av"
-        android:allowBackup="false" android:usesCleartextTraffic="false">
+    package="dev.xperia.displayswitch" android:versionCode="16" android:versionName="1.8.1-dev">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" android:maxSdkVersion="32"/>
+    <queries>
+        <package android:name="dev.xperia.shotdrop"/>
+        <package android:name="dev.xperia.shutterlight"/>
+        <package android:name="com.sonyericsson.android.camera"/>
+        <package android:name="net.sourceforge.opencamera"/>
+        <package android:name="com.android.MGC"/>
+    </queries>
+    <application android:label="@string/app_name" android:icon="@mipmap/blackline"
+        android:enableOnBackInvokedCallback="true" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
         <activity android:name=".Overview" android:exported="true"
-            android:theme="@android:style/Theme.Material.NoActionBar">
+            android:theme="@style/BlacklineTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity android:name=".Audio" android:exported="false"
+            android:theme="@style/BlacklineTheme"/>
+        <activity android:name=".DashboardActivity" android:exported="false"
+            android:theme="@style/BlacklineTheme"/>
+        <activity android:name=".NetworkCheck" android:exported="false"
+            android:theme="@style/BlacklineTheme"/>
+        <activity android:name=".DualDownload" android:exported="false"
+            android:theme="@style/BlacklineTheme" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:name=".PrivateBrowser" android:exported="false" android:process=":browser"
+            android:noHistory="true" android:excludeFromRecents="true" android:stateNotNeeded="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
+            android:theme="@style/BlacklineTheme" android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+        <activity android:name=".Features" android:exported="false"
+            android:theme="@style/BlacklineTheme"/>
+        <service android:name=".ShutterService" android:enabled="@bool/xperia_services" android:exported="true"
+            android:label="@string/shutter_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/shutter"/>
+        </service>
+        <service android:name=".ShotJob" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:name=".StartReceiver" android:exported="false" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
         <activity android:name=".Refresh" android:exported="false" android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode"/>
-        <service android:label="4K display" android:icon="@drawable/display" android:name=".DisplayTile" android:exported="true"
+        <service android:label="4K display" android:icon="@drawable/display" android:name=".DisplayTile" android:enabled="@bool/xperia_services" android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE"/>
             </intent-filter>
         </service>
+        <activity android:name="dev.xperia.displayswitch.DeviceSupport" android:exported="false"
+            android:theme="@style/BlacklineTheme"/>
+        <activity android:name="dev.xperia.displayswitch.Updates" android:exported="false"
+            android:theme="@style/BlacklineTheme"/>
+        <receiver android:name="dev.xperia.displayswitch.Updates$Result" android:exported="false"/>
     </application>
 </manifest>

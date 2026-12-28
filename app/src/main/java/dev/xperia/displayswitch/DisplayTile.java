@@ -12,7 +12,7 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import android.widget.Toast;
 
-/** One device, one display, two matched profiles. No receiver or background service. */
+/** One device, one display, two matched profiles. */
 public final class DisplayTile extends TileService {
     static final String GRANT = "android.permission.WRITE_SECURE_SETTINGS";
     private static long nextTap;

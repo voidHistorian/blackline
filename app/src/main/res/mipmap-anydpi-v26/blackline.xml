@@ -1,0 +1,4 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/oled_black"/>
+    <foreground android:drawable="@drawable/blackline_mark"/>
+</adaptive-icon>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Blackline</string>
+    <string name="shutter_label">Blackline · Shutter Light</string>
+    <color name="oled_black">#000000</color>
+    <style name="BlacklineTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FCFCFB</item>
+        <item name="android:statusBarColor">#FCFCFB</item>
+        <item name="android:navigationBarColor">#FCFCFB</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#141414</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

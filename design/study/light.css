@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+body{background:transparent;color:var(--foreground,#181818)}
+#lightStudy{display:grid;max-width:820px;margin:0 auto;grid-template-columns:minmax(210px,275px) minmax(0,360px);justify-content:center;align-items:center;gap:clamp(15px,6%,78px)}
+#lightStudy .guide{min-width:0}
+.guide h1{font-size:clamp(30px,5.8vw,50px);letter-spacing:-.065em;font-weight:510;line-height:1.16;margin:10px 0 26px}
+.kicker,.guide small{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;opacity:.72}
+.guide small{display:block;letter-spacing:0;font-size:11px}
+.guide p{font-size:15px;line-height:1.55;opacity:.83;margin:24px 0 18px}
+.links{display:grid;gap:4px}
+.links button{border-radius:12px;min-height:48px;text-align:left;padding:0 14px;gap:13px}
+.links button span{flex:1}
+.links button[aria-pressed=true]{background:var(--foreground,#151515);color:var(--background,#fff)}
+.links button[aria-pressed=false]:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+.links button[aria-pressed=false] svg:last-child{opacity:.4}
+#lightStudy .stage{min-width:0;overflow:visible;padding:12px 0}
+#lightStudy .phone{width:418px;height:975px;--brand:#141414}
+.phone .panelLink{background:var(--surface);border-radius:14px;padding:20px 16px;width:100%;text-align:left}
+.panelLink strong{display:block;font-size:60px;letter-spacing:-.06em;font-weight:500;line-height:1.18}
+.panelLink small{font-family:monospace}
+.panelLink .profileGraphic{width:49%}
+.phone .homehead{padding:16px 0 30px 5px}
+.phone .home .caption{margin:32px 5px 11px}
+.phone .home .row{min-height:77px}
+.phone .home .row .value{font-family:Arial,sans-serif}
+.phone .dialText small{margin-top:11px}
+.phone .instrument{margin-bottom:32px}
+.phone .keySample{padding:12px 6px 18px;background:var(--surface)}
+.keySample div{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.keySample span{display:grid;place-items:center;background:var(--base);font-size:20px;border-radius:8px;box-shadow:0 1px 1px #0002;width:36px;height:51px}
+.keySample div:last-child span{min-width:61px;font-size:16px}
+.phone .art .subtitles{color:#fff}
+#lightStudy.landscape{display:flex;flex-direction:column-reverse;max-width:940px;gap:18px}
+.landscape .guide{width:100%;text-align:center}
+.landscape .links{display:flex;justify-content:center;flex-wrap:wrap}
+.landscape .guide :is(h1,.kicker),.landscape .links button svg:last-child{display:none}
+.landscape .links button{padding:0 10px;gap:7px;font-size:14px}
+.landscape .guide p{margin:10px auto;max-width:560px}
+.film{width:100%;background:#fcfcfb;color:#141414;padding:0 0 16px;border-radius:var(--radius,16px);overflow:hidden}
+.glass{position:relative;aspect-ratio:21/9;background:#080808;touch-action:none;overflow:hidden;user-select:none}
+.frame16{width:76.190476%;aspect-ratio:16/9;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:width .18s}
+.filled .frame16{width:100%}
+.frame16 svg{width:100%;display:block;filter:brightness(.75);transition:filter .18s}
+.boost svg{filter:brightness(1.12)}
+.words{position:absolute;color:white;background:#000b;bottom:7%;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:4px;font-size:clamp(11px,2vw,18px);white-space:nowrap}
+.filmHead,.filmTools,.filmRail{display:flex;align-items:center;justify-content:space-between;padding:6px 3%;gap:8px}
+.filmHead span{font-weight:600}
+.film button{min-height:46px;min-width:44px;padding:0 12px;font-size:15px;border-radius:14px}
+.filmRail{font-variant-numeric:tabular-nums}
+.filmRail input{flex:1;min-width:0;accent-color:#171717;height:34px}
+.filmTools{justify-content:center}
+.filmTools div,.filmTools>button{background:#eeefeb;border-radius:14px}
+.film button[aria-pressed=true]{background:#141414;color:white}
+.filmInfo{font-size:13px;text-align:center;color:#585856;margin-top:10px}
+@media(max-width:589px){
+ #lightStudy{display:flex;flex-direction:column;gap:0}
+ .guide{width:100%;text-align:center}
+ .guide h1,.guide .kicker,.portrait .guide p,.portrait .guide small,.links button svg{display:none}
+ .links,.landscape .links{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:3px;margin:5px auto 0}
+ .links button,.landscape .links button{font-size:13px;padding:0 3px;min-height:40px;gap:0;text-align:center}
+ .film button{padding:0 7px;font-size:13px}
+ .filmInfo{font-size:11px}
+ .filmHead{font-size:14px}
+ .guide p{font-size:14px}
+}

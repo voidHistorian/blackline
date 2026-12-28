@@ -4,7 +4,6 @@ package dev.xperia.displayswitch;
 import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.WindowManager;
@@ -21,8 +20,8 @@ public final class Refresh extends Activity {
                 ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         TextView label = new TextView(this);
         label.setGravity(Gravity.CENTER);
-        label.setBackgroundColor(Color.BLACK);
-        label.setTextColor(0xffd3ceff);
+        label.setBackgroundColor(Page.BASE);
+        label.setTextColor(Page.INK);
         label.setTextSize(21);
         // Keep the message upright during the brief orientation change.
         label.getViewTreeObserver().addOnPreDrawListener(() -> {

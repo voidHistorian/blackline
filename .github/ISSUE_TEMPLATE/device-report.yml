@@ -1,28 +1,35 @@
 name: Device report
-description: Share a compatibility result or reproducible display issue
+description: Report a Blackline feature test on any Android phone
 body:
   - type: markdown
     attributes:
       value: |
         Please omit serial numbers, IMEIs, screenshots and raw logs. Read-only results are welcome. Do not flash or override your device to fill in this form.
   - type: input
+    id: feature
+    attributes:
+      label: Feature tested and Blackline version
+      placeholder: Private browser · fullscreen playback · 1.8.0
+    validations:
+      required: true
+  - type: input
     id: model
     attributes:
-      label: Original model and current model
+      label: Manufacturer and model, including variant
       placeholder: 802SO running J8110
     validations:
       required: true
   - type: input
     id: build
     attributes:
-      label: Android version, firmware build and AV Xperia version if installed
+      label: Android version, firmware build and Blackline version if installed
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: Steps, expected behavior and actual result
-      description: Include starting profile, resolution, density, navigation style and whether you used physical or simulated input.
+      description: Identify physical or simulated tests. Include only relevant settings, permissions and reproduction steps.
     validations:
       required: true
   - type: textarea

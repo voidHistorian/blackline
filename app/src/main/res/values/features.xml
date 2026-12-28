@@ -1,0 +1,5 @@
+<resources>
+    <bool name="xperia_services">true</bool>
+    <string name="thumb">Screenshot. Hold to drag, tap to share, swipe left to dismiss.</string>
+    <string name="shutter_description">When the camera is idle, two quick full presses of the camera button toggle the flashlight. This may work while locked. Android delivers hardware key events to this service. It ignores unrelated keys, passes every event through and saves no keys. It cannot read window contents or perform gestures.</string>
+</resources>

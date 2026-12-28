@@ -26,7 +26,21 @@ With two silent 60 fps synthetic clips, presentation timestamps gave a median of
 
 On the original 1.1 tile, changing the logical height left Sony's Home gesture starting at the old height. The tile now opens a short-lived activity that changes orientation and requests the matching display mode. Three consecutive taps from Settings reached 4K, Auto and 4K. Injected bottom-edge swipes reached Home and Recents after each tap. Edge Back also worked in 4K. Physical input, reboot persistence and other launchers need independent tests.
 
-A separate five-run comparison on Xperia Home found that reducing animation scales to 0.5× shortened the median Display transition from about 597 to 299 ms. Settings launch waits were 101 and 106 ms respectively. Faster motion alone gave no clear launch-speed gain. AV Xperia leaves animations untouched.
+A separate five-run comparison on Xperia Home found that reducing animation scales to 0.5× shortened the median Display transition from about 597 to 299 ms. Settings launch waits were 101 and 106 ms respectively. Faster motion alone gave no clear launch-speed gain. Blackline leaves animations untouched.
+
+## Signed 1.2.0 retest
+
+Upgrading in place from 1.1 kept the secure settings grant and a single first-position tile. Starting in Sony Auto, three taps reached 4K, Auto and 4K. The overview, Android display metrics and hardware mixer agreed each time. Injected Home, Recents and Back gestures worked after each change. The 4K profile survived sleep and wake. A restart and a controlled battery comparison remain untested.
+
+## Audio outputs
+
+A separate permission-free test build used [AudioManager.getDevices](https://developer.android.com/reference/android/media/AudioManager#getDevices(int)) and [AudioDeviceInfo](https://developer.android.com/reference/android/media/AudioDeviceInfo) on the same handset. The built-in speaker reported 48 kHz with 16-bit PCM and float PCM. The earpiece reported 48 kHz with 16-bit PCM. These are Android output capabilities. We did not play audio or measure the physical output. The Sony audio, Dolby Atmos and Android sound shortcuts opened their respective settings.
+
+The installed Bluetooth audio policy listed SBC, AAC, aptX, aptX HD and LDAC. Bluetooth was off. No accessory or negotiated codec was tested. Android 11 keeps [the A2DP codec status method](https://android.googlesource.com/platform/frameworks/base/+/android-11.0.0_r1/core/java/android/bluetooth/BluetoothA2dp.java) outside the public SDK. Blackline avoids hidden interfaces and device names.
+
+## Camera discovery
+
+The Android camera service counted three devices visible to the older Camera API. A temporary app without camera permission called [CameraManager.getCameraIdList](https://developer.android.com/reference/android/hardware/camera2/CameraManager#getCameraIdList()) and found five Camera2 IDs. ID 0 groups the main (2) and telephoto (3) cameras. ID 4 is the ultrawide and ID 1 is the front camera. Only 0 and 2 advertised RAW capability. Only 0 returned a 2160p [CamcorderProfile](https://developer.android.com/reference/android/media/CamcorderProfile#hasProfile(int,int)). These IDs are specific to this test. No camera was opened and no image quality or video mode was tested.
 
 ## Firmware observations
 
