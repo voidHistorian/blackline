@@ -1,52 +1,24 @@
-# Blackline browser, best-of research
+# Blackline browser, what other browsers do best
 
-29 Dec 2026, 17:05 IST. Desk research only. No code, device or Figma changes. S23 work paused at AV's request.
+29 December 2026. Desk research for the 1.9 browser. Each row names the best example found and what Blackline does with it. Blackline is private only, so anything that needs an account, a history list or an outside service is left out.
 
-AV's ask (16:49 IST): "look at all the top browsers and how they approach things, [media] downloads and everything, and keep the best of all of them... in terms of usability it should actually make sense."
+| Area | Best in class | Seen in | In Blackline 1.9 |
+| --- | --- | --- | --- |
+| Layout | One bottom bar that shrinks on scroll and swipes sideways between tabs | Safari on iOS 26, Chrome, Samsung Internet | Bottom address row, slim strip while reading, swipe to change tab |
+| Tabs | Grid with a clear new tab button and undo after closing | Safari, Chrome, Brave | Grid of up to eight tabs, undo, open in background |
+| Ending | One button that clears everything | DuckDuckGo | X ends the session, also from the notification |
+| Lock | Private tabs survive leaving the app behind a lock | Samsung Internet Secret mode, DuckDuckGo app lock | Tabs wait 10 minutes or an hour, phone lock after a minute away |
+| Downloads | A list with progress, pause and resume that keeps going in the background | Chrome, Brave, Samsung Internet | Three at once, pause and resume, retry after a lost connection, checked names and sizes |
+| Media saving | Save the video or sound on a page | Brave Playlist | Plain media files only. Streams and protected players cannot be saved |
+| Background media | Sound with the screen off, video in a small window | Brave, Samsung Video assistant | Both |
+| Blocking | A shield per site, empty ad boxes hidden | Brave Shields, uBlock Origin | Local HaGeZi lists, empty ad boxes folded, cookie notices refused |
+| Reading | Reader view | Safari, Firefox | Reader |
+| Page tools | Dark pages, desktop site, text size, find | Samsung Internet, Brave, Chrome | All four, in one menu |
+| Start page | Pinned sites | Safari, Vivaldi, Opera | Up to eight, kept on the phone |
+| Search suggestions | Words offered while typing | Chrome, DuckDuckGo | Left out. Every key press would leave the phone |
+| Page summaries | Written by an outside AI service | Arc Search | Left out for the same reason |
 
-## Where Blackline is today
-
-Bottom address row, 6-icon bar (back, forward, reload, media, download, file). Private only: session ends on app switch, no bookmarks or history, tabs only from tapped links (max 4), one 32 MiB temporary file or a streamed save to Downloads. Blocking is by domain (HaGeZi), so ads served from the same host or inside the stream stay. Strong media panel and Cinema already.
-
-## Tags
-
-- D = fits the current disposable session
-- B = needs work to continue in the background (foreground service)
-- K = needs something kept between sessions or across app switches
-
-## Area by area
-
-| Area | Best in class | Seen in | What Blackline takes | Tag | Feasible in WebView |
-| --- | --- | --- | --- | --- | --- |
-| Layout | One bottom bar that shrinks on scroll, swipe it sideways to change tab, up for all tabs | Safari iOS 26 (Bottom/Compact), Chrome, Samsung Internet | Shrinking bottom bar, swipe for tabs, fewer bar icons (move media/file into a menu) | D | Yes |
-| Tabs | Grid switcher with a + button, close per tab | Safari, Chrome, Brave | Real tab grid and new tab, raise the cap | D | Yes |
-| Ending | Fire button, per tab or all | DuckDuckGo Fire Tabs | Keep the X, add burn per tab in the grid | D | Yes |
-| Lock | Private tabs survive leaving the app, locked by password | Samsung Internet Secret mode, DuckDuckGo app lock | Session survives a quick app switch, locks with PIN, ends after a timeout | K | Yes (fingerprint broken on this Xperia, so PIN) |
-| Downloads | List of downloads, progress, pause and resume, keeps going in background | Chrome, Brave, Samsung Internet (Brave's is often reported flaky) | Downloads sheet with several files, pause/resume over HTTP ranges, notification while running | D, B for background | Yes, ranges already exist in FileRanges |
-| Media saving | Save a page's video or audio for offline | Brave Playlist | Save the playing file when it is a direct file; say clearly when a stream can't be saved | D | Partial: direct files only, not HLS, DRM or blob |
-| Background media | Audio keeps playing with the screen off, pop-up player | Brave, Samsung Video assistant | Background audio and picture in picture | K + B | Yes, only if the session can survive app switch |
-| Blocking | Per-site shield with counts, cosmetic hiding of ad boxes, YouTube ad handling | Brave Shields, uBlock Origin (Firefox), DuckDuckGo YouTube blocking | Add element hiding (EasyList cosmetic rules) on top of domain lists | D | Partial: hides empty ad boxes; YouTube-style ads need scriptlets, fragile |
-| Reading | Reader view | Safari, Firefox | Reader view (Readability.js, Apache 2.0) | D | Yes |
-| Page tools | Force dark, desktop site, text size, find | Samsung Internet, Brave, Chrome | Add force dark and desktop site to the shield menu | D | Yes |
-| Search | Suggestions while typing, bangs | Chrome, DuckDuckGo | Opt-in DuckDuckGo suggestions (sends keystrokes, off by default); bangs work already | D | Yes |
-| Start page | Favourites / speed dial | Safari, Vivaldi, Opera | Optional pinned sites, stored on the phone | K | Yes |
-| AI summary | Summarise page | Arc Search | Skip: needs an outside AI service | n/a | n/a |
-
-Already turned down: volume and brightness swipes (AV, 28 Dec). Already chosen: bottom address (28 Dec study).
-
-## The one decision first
-
-Most of the useful extras (background audio, downloads that keep going, not losing pages when a message comes in) depend on whether the session survives leaving the app.
-
-Reco: keep private by default, but let the session survive app switches behind a PIN lock and end it after a set time away or on X. Example: Samsung Internet Secret mode, DuckDuckGo app lock.
-
-## Build order once decided (each its own item, pictures first)
-
-1. Tabs: grid, new tab, swipe the bar (D)
-2. Downloads sheet with several files, pause/resume (D, then B)
-3. Page tools: reader, force dark, desktop site (D)
-4. Element hiding on top of domain blocking (D)
-5. Background audio and picture in picture (needs the lock decision)
+Volume and brightness swipes stay out. The phone's own buttons do that job.
 
 ## Sources
 
